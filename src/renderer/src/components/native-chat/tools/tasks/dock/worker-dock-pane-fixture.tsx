@@ -62,7 +62,7 @@ const FIXTURE_TASKS = {
 }
 
 // The chat's own transcript end padding and Jump to latest, so the pill's clearance is real.
-function FixtureTranscript({ overlay }: { overlay?: React.ReactNode }) {
+function FixtureTranscript({ overlay, end }: { overlay?: React.ReactNode; end?: React.ReactNode }) {
   const [away, setAway] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   // Starts at the end once the pill has reserved its room, as a following reader rests.
@@ -94,6 +94,7 @@ function FixtureTranscript({ overlay }: { overlay?: React.ReactNode }) {
               </p>
             ))}
             <p data-fixture-last-line="">Last line: every worker has reported in.</p>
+            {end}
           </div>
         </div>
       </div>
@@ -126,6 +127,7 @@ function FixtureTasks() {
 function HostedMessageList(props: {
   strip: React.ReactNode
   find?: React.ReactNode
+  end?: React.ReactNode
   tasks?: boolean
 }) {
   const [epoch, setEpoch] = useState(0)
@@ -148,7 +150,7 @@ function HostedMessageList(props: {
         data-fixture-list-epoch={epoch}
         className="relative flex min-h-[var(--native-chat-worker-chip-floor,0px)] flex-1 flex-col"
       >
-        <FixtureTranscript overlay={props.find} />
+        <FixtureTranscript overlay={props.find} end={props.end} />
         <NativeChatWorkerChipSlot />
         {props.tasks ? <FixtureTasks /> : null}
       </div>
@@ -172,6 +174,8 @@ export function workerDockFixturePane(
     tasks?: boolean
     /** The chip drawn through its slot, with a list that can be replaced under it. */
     hosted?: boolean
+    /** Rows after the transcript's last line, as a notice ending the chat. */
+    transcriptEnd?: React.ReactNode
   } = {}
 ) {
   const prompt = sections === 'question' || sections === 'both'
@@ -182,11 +186,16 @@ export function workerDockFixturePane(
       style={nativeChatAppearanceStyle({})}
     >
       {more.hosted ? (
-        <HostedMessageList strip={strip} find={more.find} tasks={more.tasks} />
+        <HostedMessageList
+          strip={strip}
+          find={more.find}
+          end={more.transcriptEnd}
+          tasks={more.tasks}
+        />
       ) : (
         // As a chat's message list: the transcript, the chip's row at its end, then the task list.
         <div className="relative flex min-h-[var(--native-chat-worker-chip-floor,0px)] flex-1 flex-col">
-          <FixtureTranscript overlay={more.find} />
+          <FixtureTranscript overlay={more.find} end={more.transcriptEnd} />
           <NativeChatWorkerDockFrame overlay>{strip}</NativeChatWorkerDockFrame>
           {more.tasks ? <FixtureTasks /> : null}
         </div>
