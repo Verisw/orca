@@ -252,7 +252,7 @@ export function formatTerminalSplit(result: { split: RuntimeTerminalSplit }): st
 
 export function formatTerminalFocus(result: { focus: RuntimeTerminalFocus }): string {
   if (result.focus.navigated === false) {
-    return `Focus request for terminal ${result.focus.handle} (tab ${result.focus.tabId}) was not confirmed: no Orca window may have taken it, or it may have been superseded by a newer request.`
+    return `Focus request for terminal ${result.focus.handle} (tab ${result.focus.tabId}) was not confirmed: it may have been superseded by a newer request, or an Orca window may not have taken it.`
   }
   return `Requested focus for terminal ${result.focus.handle} (tab ${result.focus.tabId}).`
 }

@@ -109,7 +109,7 @@ export abstract class OrcaRuntimeWithFocusTerminal extends OrcaRuntimeWithWaitFo
           }
           return {
             handle,
-            tabId: revealed?.tabId ?? this.paneOfPty(live.pty).tabId ?? live.record.tabId,
+            tabId: revealed.tabId,
             worktreeId: live.pty.worktreeId,
             navigated: true
           }
